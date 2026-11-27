@@ -3,7 +3,7 @@
 This document captures the evolution of jb-site as it was built and refined.
 Rather than tracking releases or versions, it records what was built, adjusted, and fixed during active development.
 
-## 2026-01-20 — Initial Build
+## 2026-01-20: Initial Build
 
 ### Foundation
 
@@ -215,13 +215,13 @@ Fix missing scroll-to-top button
 
 ### Notes
 
-* No structural or styling changes — content-only pass
+* No structural or styling changes; content-only pass
 * Focused on reducing repetition and sharpening intent across cards
 * Improves first-read comprehension without changing page flow
 
 ---
 
-## 2026-02-21 — GraalVM native image + cold-start + Fly tuning
+## 2026-02-21: GraalVM native image + cold-start + Fly tuning
 
 ### Summary
 Migrated the app to **GraalVM native image (Spring Boot 4 AOT)** to reduce cold-start latency and runtime memory. Updated Fly.io configuration and health checks for stable production deploys.
@@ -317,10 +317,10 @@ Can consider lowering later if memory metrics remain low.
 
 ---
 
-## 2026-02-23 – Centralized Site Stats (Single Source of Truth)
+## 2026-02-23: Centralized Site Stats (Single Source of Truth)
 
 ### Summary
-Refactored site-wide statistics (subscribers, followers, versions) to be defined in one place and automatically injected into all Thymeleaf templates — including HTMX fragment renders.
+Refactored site-wide statistics (subscribers, followers, versions) to be defined in one place and automatically injected into all Thymeleaf templates, including HTMX fragment renders.
 
 ### Changes
 

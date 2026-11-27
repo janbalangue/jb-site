@@ -5,30 +5,24 @@
 <th:block th:fragment="content">
 
     <section class="container hero">
+        <canvas aria-hidden="true" class="heroStrings" id="heroStrings"></canvas>
+
         <p class="label">A personal notebook · Chula Vista, CA</p>
         <h1>Jay Balangue</h1>
 
         <div class="heroGrid">
+            <p class="heroLead">Hi, I'm Jay, a software engineer, technical writer, and musician.</p>
             <div>
-                <p class="heroLead">Hi, I'm Jay — a software engineer, technical writer, and musician.</p>
                 <p class="muted">
                     I build cross-platform applications and open-source libraries, publish technical articles on DEV and Coder Legion, and share piano music on SoundCloud and YouTube.
                 </p>
                 <a class="link" href="#work">Explore the work below</a>
             </div>
-
-            <figure class="heroFigure">
-                <img alt="Piano keys with the JB monogram" height="285" src="/images/header-piano.png" width="1280"/>
-                <figcaption>
-                    <span>At the keys, and between disciplines.</span>
-                    <em>Music. Words. Code.</em>
-                </figcaption>
-            </figure>
         </div>
     </section>
 
     <section class="container" id="work">
-        <div class="overview">
+        <div class="overview" data-string>
             <div>
                 <h2 class="label">What I do</h2>
                 <p class="aside">Three ways of making things.</p>
@@ -60,7 +54,7 @@
 
     <section class="section" id="elsewhere">
         <div class="container">
-            <header class="sectionHead">
+            <header class="sectionHead" data-string>
                 <span class="sectionNum">04</span>
                 <h2>Elsewhere</h2>
                 <span class="label">A few useful doors</span>
@@ -97,12 +91,12 @@
 
     <section id="contact">
         <div class="container">
-            <div class="contact">
+            <div class="contact" data-string>
                 <div>
                     <p class="label">Get in touch</p>
                     <h2>Say hello.</h2>
                     <p class="muted">
-                        For collaborations, consulting, or just saying hello — feel free to reach out.
+                        For collaborations, consulting, or just saying hello, feel free to reach out.
                     </p>
                 </div>
 

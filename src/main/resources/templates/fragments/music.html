@@ -1,6 +1,6 @@
 <section class="section" id="music">
     <div class="container">
-        <header class="sectionHead">
+        <header class="sectionHead" data-string>
             <span class="sectionNum">01</span>
             <h2>At the piano</h2>
             <span class="label">Music / Releases</span>
@@ -34,39 +34,57 @@
                 </p>
             </div>
 
-            <div class="releases">
-                <article class="release">
-                    <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                            src="https://www.youtube.com/embed/MR65jWYJ4yM?si=2-84487MtypRBMmh"
-                            title="Next Steps — Original Piano Composition"></iframe>
-                    <p class="label">Original composition</p>
-                    <h3>Next Steps</h3>
-                    <p class="releaseArtist">Jay Balangue</p>
-                    <a class="link" href="https://www.youtube.com/watch?v=MR65jWYJ4yM" rel="noopener">Watch on YouTube</a>
-                </article>
+            <div>
+                <figure class="plate">
+                    <!-- piano-hands.png is the original; the two .webp files are smaller copies of
+                         it (960 and 1752 px wide) that every current browser picks instead. -->
+                    <picture>
+                        <source sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 860px) calc(100vw - 80px), (max-width: 1100px) calc(100vw - 332px), (max-width: 1440px) calc(100vw - 482px), 958px"
+                                srcset="/images/piano-hands-960.webp?v=1 960w, /images/piano-hands-1752.webp?v=1 1752w"
+                                type="image/webp"/>
+                        <img alt="Two hands playing a piano keyboard" decoding="async" height="362" loading="lazy"
+                             src="/images/piano-hands.png?v=1" width="1752"/>
+                    </picture>
+                    <figcaption>
+                        <span>At the keys, and between disciplines.</span>
+                        <em>Music. Words. Code.</em>
+                    </figcaption>
+                </figure>
 
-                <article class="release">
-                    <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                            src="https://www.youtube.com/embed/TmuxMbQCQzo?si=vZ_gN0_jH3bfGbKx"
-                            title="The Sixth Station (Spirited Away Piano Arrangement)"></iframe>
-                    <p class="label">Piano arrangement</p>
-                    <h3>The Sixth Station</h3>
-                    <p class="releaseArtist">From Spirited Away</p>
-                    <a class="link" href="https://www.youtube.com/watch?v=TmuxMbQCQzo" rel="noopener">Watch on YouTube</a>
-                </article>
+                <div class="releases">
+                    <article class="release">
+                        <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                                src="https://www.youtube.com/embed/t2deR6J30nY?si=wazJrfWVTsvuiupF"
+                                title="Eternal Light: Cinematic Piano Music"></iframe>
+                        <p class="label">Original composition</p>
+                        <h3>Eternal Light</h3>
+                        <p class="releaseArtist">Jay Balangue</p>
+                        <a class="link" href="https://www.youtube.com/watch?v=t2deR6J30nY" rel="noopener">Watch on YouTube</a>
+                    </article>
 
-                <article class="release">
-                    <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                            src="https://www.youtube.com/embed/LQmhihNRRL4?si=y8pn0F_HQ-g8vzYG"
-                            title="Dexter’s Tune from Awakenings — Piano Cover"></iframe>
-                    <p class="label">Piano cover</p>
-                    <h3>Dexter’s Tune</h3>
-                    <p class="releaseArtist">From Awakenings</p>
-                    <a class="link" href="https://www.youtube.com/watch?v=LQmhihNRRL4" rel="noopener">Watch on YouTube</a>
-                </article>
+                    <article class="release">
+                        <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                                src="https://www.youtube.com/embed/TmuxMbQCQzo?si=vZ_gN0_jH3bfGbKx"
+                                title="The Sixth Station (Spirited Away Piano Arrangement)"></iframe>
+                        <p class="label">Piano arrangement</p>
+                        <h3>The Sixth Station</h3>
+                        <p class="releaseArtist">From Spirited Away</p>
+                        <a class="link" href="https://www.youtube.com/watch?v=TmuxMbQCQzo" rel="noopener">Watch on YouTube</a>
+                    </article>
+
+                    <article class="release">
+                        <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                                src="https://www.youtube.com/embed/fTG831tVX40?si=Mm2rNpbIk4KWtL4P"
+                                title="Knives Out by Radiohead: Solo Piano Cover"></iframe>
+                        <p class="label">Piano cover</p>
+                        <h3>Knives Out</h3>
+                        <p class="releaseArtist">By Radiohead</p>
+                        <a class="link" href="https://www.youtube.com/watch?v=fTG831tVX40" rel="noopener">Watch on YouTube</a>
+                    </article>
+                </div>
             </div>
         </div>
     </div>

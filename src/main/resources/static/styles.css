@@ -3,15 +3,28 @@
    ========================= */
 
 :root {
+    color-scheme: light;
+
+    /* Day: ivory paper, blue-black ink */
     --bg: #f4f1e9;
-    --bg-tint: #e9e8df;
+    --bg-tint: #eae8de;
 
-    --text: #242824;
-    --muted: #6d7069;
+    --text: #1a2330;
+    --muted: #5d6570;
 
-    --rule: #cdcfc4;
+    --rule: #cfcec3;
     --accent: #23679a;
 
+    /* Hero strings: plain steel in the treble, copper-wound in the bass */
+    --steel: #7a828c;
+    --copper: #a8663b;
+
+    /* By day the piano photo is printed onto the paper, so its whites take the page color.
+       By night it is shown as it is. */
+    --plate-blend: multiply;
+
+    /* Baskervville is the fine display cut; Libre Baskerville is the sturdier text cut */
+    --display: "Baskervville", "Libre Baskerville", Baskerville, "Times New Roman", serif;
     --serif: "Libre Baskerville", Baskerville, "Times New Roman", serif;
     --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -20,6 +33,48 @@
     --gutter: 72px;
     --gap: 48px;
     --rail: 290px;
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Night: the same two inks, swapped. The block appears twice, once for the system
+   setting and once for the toggle, so keep the two in step. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+
+        --bg: #0f1d33;
+        --bg-tint: #14263f;
+
+        --text: #ece7da;
+        --muted: #9ba7b9;
+
+        --rule: #2a3c57;
+        --accent: #7cc3f5;
+
+        --steel: #7d8da6;
+        --copper: #d19b6b;
+
+        --plate-blend: normal;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #0f1d33;
+    --bg-tint: #14263f;
+
+    --text: #ece7da;
+    --muted: #9ba7b9;
+
+    --rule: #2a3c57;
+    --accent: #7cc3f5;
+
+    --steel: #7d8da6;
+    --copper: #d19b6b;
+
+    --plate-blend: normal;
 }
 
 /* =========================
@@ -47,6 +102,11 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+    background: var(--accent);
+    color: var(--bg);
+}
+
 h1,
 h2,
 h3 {
@@ -56,8 +116,10 @@ h3 {
 }
 
 h2 {
-    font-size: clamp(34px, 3.75vw, 54px);
-    line-height: 1.1;
+    font-family: var(--display);
+    font-size: clamp(36px, 4.6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
 }
 
 h3 {
@@ -89,14 +151,51 @@ a {
     text-decoration: none;
 }
 
-a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+/* Underlines sweep in from the left, like everything else that moves here. They are drawn
+   as a background on the content box, so padding added for touch targets doesn't move them. */
+a:not(.brand) {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat content-box;
+    transition: background-size 0.4s var(--ease), color 0.25s ease;
 }
 
-a:focus-visible {
+a:not(.brand):focus-visible,
+a:not(.brand):active {
+    background-size: 100% 1px;
+}
+
+@media (hover: hover) {
+    a:not(.brand):hover {
+        background-size: 100% 1px;
+    }
+}
+
+a:focus-visible,
+button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+}
+
+/* Keyboard users can jump past the nav */
+a.skip {
+    position: absolute;
+    top: 12px;
+    left: var(--gutter);
+    z-index: 2;
+    padding: 11px 14px;
+    background: var(--text);
+    color: var(--bg);
+    translate: 0 -200%;
+}
+
+a.skip:focus-visible {
+    translate: 0;
+}
+
+/* Theme changes sweep across the page instead of cross-fading (see jay.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }
 
 /* =========================
@@ -112,6 +211,7 @@ a:focus-visible {
     font-family: var(--mono);
     font-size: 12px;
     line-height: 16px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted);
 }
@@ -119,8 +219,8 @@ a:focus-visible {
 /* Small mono line for stats, versions, durations */
 .meta {
     font-family: var(--mono);
-    font-size: 11px;
-    line-height: 19px;
+    font-size: 12px;
+    line-height: 20px;
     color: var(--muted);
 }
 
@@ -144,8 +244,10 @@ a:focus-visible {
     line-height: 1.5;
 }
 
-/* Accent link with a trailing ↗ (drawn, so it never falls back to an emoji glyph) */
+/* Accent link with a trailing arrow (drawn, so it never falls back to an emoji glyph).
+   The arrow sits in the link's right padding, clear of the underline. */
 .link {
+    padding-right: 1.18em;
     color: var(--accent);
 }
 
@@ -154,15 +256,30 @@ a:focus-visible {
     display: inline-block;
     width: 0.66em;
     height: 0.66em;
-    margin: 0 0.1em 0 0.42em;
+    margin: 0 -1.08em 0 0.42em;
     vertical-align: 0.1em;
     background: currentColor;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 9 9 1M2.5 1H9v6.5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 9 9 1M2.5 1H9v6.5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: translate 0.3s var(--ease);
+}
+
+/* Links that stay on the page point down instead of out */
+.link[href^="#"]::after {
+    rotate: 135deg;
+}
+
+@media (hover: hover) {
+    .link:hover::after {
+        translate: 0.14em -0.14em;
+    }
+
+    .link[href^="#"]:hover::after {
+        translate: 0 0.18em;
+    }
 }
 
 /* Libre Baskerville's J swings left of its box; pull it back onto the margin */
-h1,
 .brandMark,
 .footerName {
     padding-left: 0.1em;
@@ -180,6 +297,11 @@ h1,
 
 .section {
     padding: 24px 0 70px;
+}
+
+/* In-page links land with a little air above the heading */
+section[id] {
+    scroll-margin-top: 12px;
 }
 
 .sectionTint {
@@ -226,6 +348,7 @@ h1,
 .linkStack {
     display: grid;
     gap: 8px;
+    justify-items: start;
     line-height: 22px;
 }
 
@@ -236,7 +359,6 @@ h1,
 .nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px 24px;
     min-height: 101px;
     border-bottom: 1px solid var(--rule);
@@ -247,10 +369,6 @@ h1,
     display: inline-flex;
     align-items: center;
     gap: 18px;
-}
-
-.brand:hover {
-    text-decoration: none;
 }
 
 .brandMark {
@@ -265,6 +383,42 @@ h1,
     display: flex;
     flex-wrap: wrap;
     gap: 8px 32px;
+    margin-left: auto;
+}
+
+/* Half-filled disc: the dark half turns to face the other way when the theme does */
+.themeToggle {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -11px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+/* The toggle needs the script, so it only shows once the script has run */
+.js .themeToggle {
+    display: grid;
+}
+
+.themeToggle svg {
+    transition: rotate 0.7s var(--ease);
+}
+
+.themeToggle[aria-pressed="true"] svg {
+    rotate: 180deg;
+}
+
+@media (hover: hover) {
+    .themeToggle:hover {
+        color: var(--accent);
+    }
 }
 
 /* =========================
@@ -272,65 +426,127 @@ h1,
    ========================= */
 
 .hero {
-    padding-top: 53px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(560px, calc(100vh - 200px), 780px);
+    min-height: clamp(560px, calc(100svh - 200px), 780px);
+    padding-top: 120px;
     padding-bottom: 62px;
+    /* Sideways drags strum the strings; up and down still scrolls */
+    touch-action: pan-y pinch-zoom;
+}
+
+/* The strung field. jay.js draws one string per piano key at full width, hanging from the
+   nav rule and tracing the curve of a grand piano's bridge. Until then (or without JS)
+   this is a still drawing of the same thing. */
+.heroStrings {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    width: calc(100% - 2 * var(--gutter));
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, var(--steel) 0 1px, transparent 1px 15px);
+    clip-path: polygon(0 0, 100% 0, 100% 97%, 90% 71%, 80% 52%, 70% 38%, 60% 27.8%, 50% 20.3%, 40% 14.8%, 30% 10.7%, 20% 7.8%, 10% 5.6%, 0 4%);
+    opacity: 0.6;
+}
+
+.js .heroStrings {
+    background: none;
+    clip-path: none;
+    opacity: 1;
+}
+
+.hero > :not(.heroStrings) {
+    position: relative;
 }
 
 h1 {
-    margin-top: 37px;
-    font-size: clamp(46px, 7.22vw, 104px);
-    line-height: 1;
+    width: fit-content;
+    margin-top: 26px;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(58px, min(11vw, 21vh), 168px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
 }
 
 .heroGrid {
     display: grid;
-    grid-template-columns: minmax(0, 526fr) minmax(0, 722fr);
+    grid-template-columns: minmax(0, 480px) minmax(0, 400px);
     gap: var(--gap);
     align-items: start;
-    margin-top: 40px;
+    margin-top: 36px;
 }
 
 .heroLead {
-    max-width: 480px;
     font-family: var(--serif);
     font-size: clamp(23px, 2.02vw, 29px);
     line-height: 1.345;
 }
 
 .heroGrid .muted {
-    max-width: 480px;
-    margin: 24px 0;
+    margin-bottom: 20px;
     font-size: 15px;
     line-height: 1.65;
 }
 
-.heroFigure {
-    margin-top: 7px;
+/* Intro: the page opens in one sweep from left to right. jay.js draws the strings in step
+   and then lets them ring. Nothing is hidden unless the inline script has confirmed that
+   scripts run, and the late keyframes show the hero anyway if jay.js never arrives. */
+@media (prefers-reduced-motion: no-preference) {
+    .js .hero h1 {
+        clip-path: inset(-0.25em 100% -0.35em -0.15em);
+    }
+
+    .js .hero .label,
+    .js .heroGrid {
+        opacity: 0;
+    }
+
+    .js.is-ready .hero h1 {
+        animation: sweepIn 1.2s var(--ease) both;
+    }
+
+    .js.is-ready .hero .label,
+    .js.is-ready .heroGrid {
+        animation: fadeIn 0.8s ease 0.35s both;
+    }
+
+    .js:not(.is-ready) .hero h1 {
+        animation: sweepLate 0.6s ease 4s both;
+    }
+
+    .js:not(.is-ready) .hero .label,
+    .js:not(.is-ready) .heroGrid {
+        animation: fadeLate 0.6s ease 4s both;
+    }
 }
 
-.heroFigure img {
-    width: 100%;
-    aspect-ratio: 722 / 154;
-    object-fit: cover;
+@keyframes sweepIn {
+    to {
+        clip-path: inset(-0.25em -0.15em -0.35em -0.15em);
+    }
 }
 
-.heroFigure figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 4px 16px;
-    margin-top: 13px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
+@keyframes sweepLate {
+    to {
+        clip-path: inset(-0.25em -0.15em -0.35em -0.15em);
+    }
 }
 
-.heroFigure em {
-    font-family: var(--serif);
-    font-size: 17px;
-    line-height: 1.3;
-    color: var(--accent);
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeLate {
+    to {
+        opacity: 1;
+    }
 }
 
 /* =========================
@@ -357,7 +573,7 @@ h1 {
 .tags {
     margin-top: 12px;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 16px;
     color: var(--accent);
 }
@@ -365,6 +581,39 @@ h1 {
 /* =========================
    Music
    ========================= */
+
+/* The piano photo, set like a plate in a book */
+.plate {
+    margin-bottom: var(--gap);
+}
+
+.plate picture {
+    display: block;
+}
+
+.plate img {
+    width: 100%;
+    mix-blend-mode: var(--plate-blend);
+}
+
+.plate figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-top: 13px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.plate em {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--accent);
+}
 
 /* As many video cards per row as fit without the players getting too small */
 .releases {
@@ -418,15 +667,31 @@ h1 {
     border-bottom: 0;
 }
 
+/* Titles read as headlines: ink for the words, accent for the arrow */
 .articles {
-    font-size: 15px;
-    line-height: 24px;
+    font-family: var(--serif);
+    font-size: clamp(17px, 1.5vw, 21px);
+    line-height: 1.4;
 }
 
 .articles li + li {
-    margin-top: 13px;
-    padding-top: 13px;
+    margin-top: 14px;
+    padding-top: 14px;
     border-top: 1px solid var(--rule);
+}
+
+.articles .link {
+    color: var(--text);
+}
+
+.articles .link::after {
+    background: var(--accent);
+}
+
+@media (hover: hover) {
+    .articles .link:hover {
+        color: var(--accent);
+    }
 }
 
 /* =========================
@@ -454,10 +719,15 @@ h1 {
 .projectKind {
     margin-top: 10px;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 16px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted);
+}
+
+.project p {
+    max-width: 64ch;
 }
 
 .project p + p {
@@ -549,9 +819,12 @@ h1 {
     border-top: 1px solid var(--rule);
 }
 
+/* The sign-off is set like the name: the two italic lines bookend the page */
 .contact h2 {
-    margin-top: 27px;
-    font-size: clamp(38px, 4.03vw, 58px);
+    margin-top: 22px;
+    font-style: italic;
+    font-size: clamp(48px, 7.4vw, 112px);
+    line-height: 0.95;
 }
 
 .contact .muted {
@@ -605,8 +878,12 @@ h1 {
 }
 
 .footerTags {
+    display: flex;
+    align-items: center;
+    gap: 0 10px;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted);
 }
@@ -614,6 +891,27 @@ h1 {
 .footerTop {
     font-size: 12px;
     color: var(--accent);
+}
+
+/* =========================
+   Strings
+   ========================= */
+
+/* jay.js restrings the top rule of every [data-string] element: the border keeps its space
+   and a canvas draws the line, so it can sway with the scroll and ring when something
+   crosses it. These rules come after the components so they win over each border color. */
+.strung {
+    position: relative;
+    border-top-color: transparent;
+}
+
+.stringRule {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    width: 100%;
+    height: 49px;
+    pointer-events: none;
 }
 
 /* =========================
@@ -643,9 +941,9 @@ h1 {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .heroFigure {
-        order: -1;
-        margin-top: 0;
+    .heroGrid {
+        max-width: 520px;
+        gap: 20px;
     }
 
     .statement {
@@ -675,20 +973,77 @@ h1 {
         --gap: 28px;
     }
 
+    /* Phones are read at arm's length: nothing below 16px for running text, 12px for labels */
+    body {
+        font-size: 16px;
+    }
+
+    .heroGrid .muted,
+    .project,
+    .contact .muted {
+        font-size: 16px;
+    }
+
+    .tags,
+    .projectKind,
+    .footerTags {
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    .releaseArtist,
+    .doors span {
+        font-size: 14px;
+    }
+
+    .projectLinks {
+        font-size: 16px;
+    }
+
+    /* Five links fit one row at 13px; each still gets a 44px tall target below */
     .nav {
         flex-wrap: wrap;
-        padding: 20px 0;
+        row-gap: 0;
+        padding: 14px 0 6px;
+    }
+
+    .themeToggle {
+        margin-left: auto;
     }
 
     .navLinks {
+        order: 1;
         width: 100%;
-        column-gap: 8px;
+        margin-left: 0;
+        column-gap: 6px;
         justify-content: space-between;
     }
 
+    /* On a phone the strings sit in a band of their own above the name */
     .hero {
-        padding-top: 36px;
+        display: block;
+        min-height: 0;
+        padding-top: 0;
         padding-bottom: 44px;
+    }
+
+    .heroStrings {
+        position: relative;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: clamp(132px, 40vw, 220px);
+        margin-bottom: 26px;
+    }
+
+    /* Sized off the viewport so the name holds one line on any phone */
+    h1 {
+        margin-top: 18px;
+        font-size: min(15.4vw, 72px);
+    }
+
+    .heroGrid {
+        margin-top: 24px;
     }
 
     .sectionHead {
@@ -721,8 +1076,80 @@ h1 {
     }
 }
 
+/* Fingers need more room than cursors: every link gets a target at least 44px tall */
+@media (pointer: coarse) {
+    .navLinks a,
+    .linkStack a,
+    .projectLinks a,
+    .footerTags a,
+    .footerTop,
+    .doors .link,
+    .release .link,
+    .rail > .link,
+    .heroGrid .link,
+    .contactEmail,
+    .contactList a {
+        display: inline-block;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .footerTags a,
+    .footerTop {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    /* Article titles wrap, so they stay inline: this padding widens the target without
+       moving the lines */
+    .articles .link {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .brand {
+        min-height: 44px;
+    }
+
+    .linkStack {
+        gap: 0;
+    }
+
+    .projectLinks {
+        row-gap: 0;
+    }
+
+    .doors li {
+        padding: 5px 0 10px;
+    }
+
+    .doors span {
+        margin-top: -7px;
+    }
+
+    /* These keep their line: the extra target area hangs outside the layout */
+    .contactEmail,
+    .contactList a {
+        margin: -12px 0;
+    }
+
+    .themeToggle {
+        width: 44px;
+        height: 44px;
+        margin-right: -13px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
     }
 }
