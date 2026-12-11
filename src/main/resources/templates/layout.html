@@ -8,7 +8,31 @@
     <meta content="light dark" name="color-scheme"/>
     <meta content="#f4f1e9" media="(prefers-color-scheme: light)" name="theme-color"/>
     <meta content="#0f1d33" media="(prefers-color-scheme: dark)" name="theme-color"/>
-    <title th:text="${title} ?: 'Jay · Music & Software'">Jay · Music & Software</title>
+    <title th:text="${title} ?: 'Jay Balangue · Software, Writing &amp; Music'">Jay Balangue · Software, Writing &amp; Music</title>
+    <meta content="Jan (Jay) Balangue is a software engineer, technical writer, and musician: cross-platform apps, open-source libraries, articles on admission control for LLM inference, and solo piano."
+          name="description"/>
+    <link href="https://jb-site.dev/" rel="canonical"/>
+
+    <link href="/favicon.ico?v=1" rel="icon" sizes="32x32"/>
+    <link href="/favicon.svg?v=1" rel="icon" type="image/svg+xml"/>
+    <link href="/favicon-32.png?v=1" rel="icon" sizes="32x32" type="image/png"/>
+    <link href="/apple-touch-icon.png?v=1" rel="apple-touch-icon"/>
+
+    <meta content="website" property="og:type"/>
+    <meta content="Jay Balangue" property="og:site_name"/>
+    <meta content="https://jb-site.dev/" property="og:url"/>
+    <meta content="Jay Balangue · Software, Writing &amp; Music" property="og:title"/>
+    <meta content="Software engineer, technical writer, and musician. Apps, open-source libraries, articles on admission control for LLM inference, and solo piano." property="og:description"/>
+    <meta content="en_US" property="og:locale"/>
+    <meta content="https://jb-site.dev/images/og.png?v=1" property="og:image"/>
+    <meta content="1200" property="og:image:width"/>
+    <meta content="630" property="og:image:height"/>
+    <meta content="Jay Balangue: software engineer, technical writer, and musician" property="og:image:alt"/>
+
+    <meta content="summary_large_image" name="twitter:card"/>
+    <meta content="Jay Balangue · Software, Writing &amp; Music" name="twitter:title"/>
+    <meta content="Software engineer, technical writer, and musician. Apps, open-source libraries, articles on admission control for LLM inference, and solo piano." name="twitter:description"/>
+    <meta content="https://jb-site.dev/images/og.png?v=1" name="twitter:image"/>
 
     <script>
         // Runs before the first paint: note that scripts work (styles.css only hides things
@@ -43,9 +67,9 @@
             <span class="brandName">Jay Balangue</span>
         </a>
         <ul class="navLinks">
-            <li><a href="#music">Music</a></li>
-            <li><a href="#writing">Writing</a></li>
             <li><a href="#software">Software</a></li>
+            <li><a href="#writing">Writing</a></li>
+            <li><a href="#music">Music</a></li>
             <li><a href="#elsewhere">Elsewhere</a></li>
             <li><a class="link" href="#contact">Get in touch</a></li>
         </ul>
@@ -68,11 +92,11 @@
         <div class="footer">
             <span class="footerName">Jay Balangue</span>
             <nav aria-label="Sections" class="footerTags">
-                <a href="#music">Music</a>
+                <a href="#software">Software</a>
                 <span aria-hidden="true">·</span>
                 <a href="#writing">Writing</a>
                 <span aria-hidden="true">·</span>
-                <a href="#software">Software</a>
+                <a href="#music">Music</a>
             </nav>
             <a class="footerTop" href="#top" id="scrollTopBtn">Back to top ↑</a>
         </div>
