@@ -22,7 +22,7 @@ Deployed on Fly.io using Docker. Server-rendered with Spring Boot 4.x + Thymelea
 * Dark mode follows the system setting; a toggle in the nav overrides it and is remembered
 * Single-page layout: Music, Writing, Software, Elsewhere, and Contact sections
 * Hero drawn as the strings of a piano on canvas: they play in on load and ring when the pointer or a finger crosses them
-* Section rules that sway with the scroll
+* Sections set apart by alternating page-color and tinted bands
 * Responsive from phone to desktop, with 44px touch targets on touch screens
 * Motion is switched off for visitors who ask for reduced motion
 * Back-to-top link with smooth scrolling
@@ -137,7 +137,7 @@ Colors are CSS custom properties in `styles.css`. The dark values apply under `p
 
 ### Strings
 
-`jay.js` models each string as a plucked string (a sum of decaying harmonics) and draws it on canvas. The hero has one string per piano key at full width. Any element marked `data-string` gets its top border redrawn as a single string. Without JavaScript the hero falls back to a still CSS drawing and the rules stay plain borders.
+`jay.js` models each string as a plucked string (a sum of decaying harmonics) and draws it on canvas. The hero has one string per piano key at full width. Without JavaScript the hero falls back to a still CSS drawing.
 
 ## 🎵 Content Areas
 

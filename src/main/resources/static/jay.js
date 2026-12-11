@@ -3,8 +3,7 @@
  *
  *   Strings   a small plucked-string model, drawn on canvas
  *   Hero      the strung field that hangs from the nav rule
- *   Rules     section rules that sway with the scroll and ring when crossed
- *   Pointer   mouse, touch and scroll, shared by every string on the page
+ *   Pointer   mouse, touch and scroll, which pluck the strings
  *   Theme     the light/dark toggle
  *   Intro     the opening sweep
  *
@@ -134,7 +133,7 @@
     document.body.appendChild(probe);
 
     function readTones() {
-        for (const name of ["steel", "copper", "rule", "accent"]) {
+        for (const name of ["steel", "copper", "accent"]) {
             probe.style.color = `var(--${name})`;
             tones[name] = getComputedStyle(probe).color;
         }
@@ -318,15 +317,6 @@
             this.wake();
         }
 
-        // The page scrolled by `delta` px: the first string lags like slack wire, then rings.
-        sway(delta) {
-            const string = this.strings[0];
-            if (!string || this.grow || !canAnimate()) return;
-            string.v[0] += clamp(delta, -90, 90) * 0.055;
-            string.awake = true;
-            this.wake();
-        }
-
         // Run a hand across the strings from `from` to `to`, `gap` ms apart. `strength` is a
         // share of each string's limit.
         strum(strength, gap, from = 0, to = this.strings.length - 1) {
@@ -412,46 +402,14 @@
         }, 7000 + Math.random() * 6000);
     }
 
-    /* ---------- Rules ----------
-     *
-     * Any element marked data-string has its top border redrawn as a single string.
-     */
-
-    const RULE_PAD = 24;    // room above and below the line; .stringRule in styles.css matches
-
-    function layoutRule(field) {
-        const y = RULE_PAD + 0.5;
-        return [makeString(0, y, field.width, y, {
-            tone: "rule",
-            lit: "accent",
-            rest: 1,
-            width: 1,
-            pin: 0,
-            freq: 1.9 * Math.pow(1296 / field.width, 0.35),
-            damp: 2.1,
-            limit: clamp(field.width / 70, 7, 16)
-        })];
-    }
-
     /* ---------- Start the strings ---------- */
 
     readTones();
 
-    // With reduced motion the hero is a still drawing from the first frame (no curtain to
-    // raise) and the rules stay plain borders.
+    // With reduced motion the hero is a still drawing from the first frame (no curtain to raise).
     if (canDraw && heroCanvas) hero = new Field(heroCanvas, layoutHero, canAnimate());
 
-    if (canDraw && canAnimate()) {
-        document.querySelectorAll("[data-string]").forEach((host) => {
-            const canvas = document.createElement("canvas");
-            canvas.className = "stringRule";
-            canvas.setAttribute("aria-hidden", "true");
-            host.append(canvas);
-            host.classList.add("strung");
-            new Field(canvas, layoutRule).sways = true;
-        });
-        if (hero) ambient();
-    }
+    if (hero && canAnimate()) ambient();
 
     /* ---------- Pointer ---------- */
 
@@ -487,16 +445,9 @@
     root.addEventListener("pointerleave", forget);
     window.addEventListener("blur", forget);
 
-    let scrolled = window.scrollY;
-
     window.addEventListener("scroll", () => {
-        const delta = window.scrollY - scrolled;
-        scrolled = window.scrollY;
-        for (const field of fields) {
-            if (!field.visible) continue;
-            if (field.sways) field.sway(delta);
-            if (mouse) field.cross(mouse.x, mouse.y);
-        }
+        if (!mouse) return;
+        for (const field of fields) if (field.visible) field.cross(mouse.x, mouse.y);
     }, {passive: true});
 
     /* ---------- Theme ----------

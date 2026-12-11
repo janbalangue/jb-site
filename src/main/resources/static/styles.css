@@ -206,13 +206,13 @@ a.skip:focus-visible {
     color: var(--muted);
 }
 
-/* Small uppercase mono caption (kickers, section tags, field names) */
+/* Small quiet caption (kickers, section tags, field names). The family and spacing are set
+   here because one of these is an h2, which would otherwise take the display face. */
 .label {
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 16px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0;
     color: var(--muted);
 }
 
@@ -295,17 +295,14 @@ a.skip:focus-visible {
     padding: 0 var(--gutter);
 }
 
+/* Sections are told apart by the paper, not by rules: they alternate between the page color
+   and a tinted band that runs the full width of the window. Hairlines are kept for the rows
+   inside a section. */
 .section {
-    padding: 24px 0 70px;
-}
-
-/* In-page links land with a little air above the heading */
-section[id] {
-    scroll-margin-top: 12px;
+    padding: 76px 0 88px;
 }
 
 .sectionTint {
-    margin-bottom: 24px;
     background: var(--bg-tint);
 }
 
@@ -313,9 +310,7 @@ section[id] {
     display: grid;
     grid-template-columns: 68px 1fr auto;
     align-items: baseline;
-    margin-bottom: 36px;
-    padding-top: 36px;
-    border-top: 1px solid var(--rule);
+    margin-bottom: 40px;
 }
 
 .sectionNum {
@@ -557,8 +552,7 @@ h1 {
     display: grid;
     grid-template-columns: 168px repeat(3, minmax(0, 1fr));
     gap: var(--gap);
-    padding: 32px 0 50px;
-    border-top: 1px solid var(--rule);
+    padding: 44px 0 52px;
 }
 
 .overview .aside {
@@ -717,12 +711,9 @@ h1 {
 }
 
 .projectKind {
-    margin-top: 10px;
-    font-family: var(--mono);
-    font-size: 11px;
-    line-height: 16px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 18px;
     color: var(--muted);
 }
 
@@ -815,8 +806,7 @@ h1 {
     display: grid;
     grid-template-columns: minmax(0, 628fr) minmax(0, 620fr);
     gap: var(--gap);
-    padding: 53px 0 80px;
-    border-top: 1px solid var(--rule);
+    padding: 76px 0 88px;
 }
 
 /* The sign-off is set like the name: the two italic lines bookend the page */
@@ -867,8 +857,7 @@ h1 {
     align-items: center;
     justify-content: space-between;
     gap: 12px 24px;
-    padding: 38px 0 28px;
-    border-top: 1px solid var(--rule);
+    padding: 30px 0;
 }
 
 .footerName {
@@ -881,37 +870,13 @@ h1 {
     display: flex;
     align-items: center;
     gap: 0 10px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 13px;
     color: var(--muted);
 }
 
 .footerTop {
     font-size: 12px;
     color: var(--accent);
-}
-
-/* =========================
-   Strings
-   ========================= */
-
-/* jay.js restrings the top rule of every [data-string] element: the border keeps its space
-   and a canvas draws the line, so it can sway with the scroll and ring when something
-   crosses it. These rules come after the components so they win over each border color. */
-.strung {
-    position: relative;
-    border-top-color: transparent;
-}
-
-.stringRule {
-    position: absolute;
-    top: -25px;
-    left: 0;
-    width: 100%;
-    height: 49px;
-    pointer-events: none;
 }
 
 /* =========================
@@ -984,11 +949,16 @@ h1 {
         font-size: 16px;
     }
 
-    .tags,
-    .projectKind,
-    .footerTags {
+    .tags {
         font-size: 12px;
         line-height: 18px;
+    }
+
+    .label,
+    .projectKind,
+    .footerTags {
+        font-size: 14px;
+        line-height: 20px;
     }
 
     .releaseArtist,
@@ -1049,7 +1019,7 @@ h1 {
     .sectionHead {
         grid-template-columns: 36px 1fr;
         row-gap: 8px;
-        padding-top: 28px;
+        margin-bottom: 32px;
     }
 
     .sectionHead .label {
@@ -1067,12 +1037,13 @@ h1 {
         grid-template-rows: none;
     }
 
-    .section {
-        padding-bottom: 56px;
+    .section,
+    .contact {
+        padding: 52px 0 60px;
     }
 
-    .contact {
-        padding: 44px 0 56px;
+    .overview {
+        padding: 36px 0 44px;
     }
 }
 
