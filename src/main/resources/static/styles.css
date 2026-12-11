@@ -327,6 +327,11 @@ a.skip:focus-visible {
     align-items: start;
 }
 
+/* A second block in the same section (e.g. contributions under projects) */
+.split + .split {
+    margin-top: 64px;
+}
+
 .rail > * + * {
     margin-top: 24px;
 }

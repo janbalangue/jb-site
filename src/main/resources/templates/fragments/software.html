@@ -23,9 +23,17 @@
                     <div>
                         <p>Admission control for shared LLM inference, protecting interactive workloads while lending
                             spare capacity to batch traffic.</p>
+                        <p>Across eight matched seeds of a live OpenAI overload, interactive requests behind
+                            Tyr, MoFlux's admission controller, completed 98.6% of the time, against 68.1%
+                            behind a static concurrency cap of the same size. Tyr did that by shedding more
+                            batch work, and it is not a latency win.</p>
                         <p class="meta">Since Jul 2026</p>
                         <p class="projectLinks">
                             <a class="link" href="https://mofluxhq.com" rel="noopener">MoFlux website</a>
+                            <a class="link"
+                               href="https://github.com/janbalangue/moflux-bench/blob/main/results/openai-live-overload-8-seed.json"
+                               rel="noopener">Result file</a>
+                            <a class="link" href="https://www.mofluxhq.com/evidence" rel="noopener">All evidence</a>
                         </p>
                     </div>
                 </li>
@@ -96,6 +104,9 @@
                             <a class="link"
                                href="https://github.com/janbalangue/async-bulkhead"
                                rel="noopener">Async Bulkhead repo</a>
+                            <a class="link"
+                               href="https://central.sonatype.com/artifact/io.github.janbalangue/async-bulkhead"
+                               rel="noopener">Maven Central</a>
                         </p>
                     </div>
                 </li>
@@ -180,6 +191,89 @@
                                rel="noopener">GitHub repo</a>
                         </p>
 
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="split">
+            <div class="rail">
+                <p class="statement">Open-source contributions.</p>
+                <p class="muted">Fixes and bug reports sent upstream. Statuses as of Dec 2026.</p>
+            </div>
+
+            <ul class="projects">
+
+                <li class="project">
+                    <div>
+                        <h3>Kong Gateway</h3>
+                        <p class="projectKind">Open PR</p>
+                    </div>
+                    <div>
+                        <p>Fixes how the ai-proxy Anthropic driver translates to and from the OpenAI format: finish reasons, streamed tool calls, multiple system prompts, and assistant text sent alongside tool calls.</p>
+                        <p class="projectLinks">
+                            <a class="link"
+                               href="https://github.com/Kong/kong/pull/15099"
+                               rel="noopener">Kong PR #15099</a>
+                            <a class="link"
+                               href="https://github.com/Kong/kong/issues/15053"
+                               rel="noopener">Kong issue #15053</a>
+                        </p>
+                    </div>
+                </li>
+
+                <li class="project">
+                    <div>
+                        <h3>Apache Maven Source Plugin</h3>
+                        <p class="projectKind">Open PR</p>
+                    </div>
+                    <div>
+                        <p>Keeps directories without files out of the sources jar, so the jar can be rebuilt byte for byte from a clean checkout. A maintainer fixed the root cause upstream in plexus-io and asked for the PR to be reduced to regression tests.</p>
+                        <p class="projectLinks">
+                            <a class="link"
+                               href="https://github.com/apache/maven-source-plugin/pull/380"
+                               rel="noopener">Maven Source Plugin PR #380</a>
+                            <a class="link"
+                               href="https://github.com/apache/maven-source-plugin/issues/239"
+                               rel="noopener">Maven Source Plugin issue #239</a>
+                        </p>
+                    </div>
+                </li>
+
+                <li class="project">
+                    <div>
+                        <h3>Playwright</h3>
+                        <p class="projectKind">Open PR · Not yet reviewed</p>
+                    </div>
+                    <div>
+                        <p>Adds testRun.startOrder(tests), which lets a reporter set the order tests start in from preprocess.</p>
+                        <p class="projectLinks">
+                            <a class="link"
+                               href="https://github.com/microsoft/playwright/pull/44567"
+                               rel="noopener">Playwright PR #44567</a>
+                            <a class="link"
+                               href="https://github.com/microsoft/playwright/issues/44477"
+                               rel="noopener">Playwright issue #44477</a>
+                        </p>
+                    </div>
+                </li>
+
+                <li class="project">
+                    <div>
+                        <h3>Resilience4j</h3>
+                        <p class="projectKind">Open issue</p>
+                    </div>
+                    <div>
+                        <p>Reports, with a reproduction, that Cache.computeIfAbsent() invokes the supplier twice on a cache miss when the supplier throws or returns null. Another contributor has an open fix.</p>
+                        <p class="projectLinks">
+                            <a class="link"
+                               href="https://github.com/resilience4j/resilience4j/issues/2608"
+                               rel="noopener">Resilience4j issue #2608</a>
+                            <a class="link"
+                               href="https://github.com/resilience4j/resilience4j/pull/2609"
+                               rel="noopener">Resilience4j PR #2609</a>
+                        </p>
                     </div>
                 </li>
 
